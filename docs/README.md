@@ -16,7 +16,7 @@ Tài liệu canonical của **VRemote** — hệ thống quản trị và điề
 | Inventory & path map | [`inventory/documentation-path-map-2026-11-29.md`](inventory/documentation-path-map-2026-11-29.md) — 23 tài liệu/artifact, lifecycle và canonical source |
 | Runbook (nội bộ) | [`implementation/RUNBOOK.md`](implementation/RUNBOOK.md) |
 
-> Cài đặt bằng CI/CD: xem [`../deploy/DEPLOY.md`](../deploy/DEPLOY.md). Hợp đồng API máy-đọc: [`../api/vremote/`](../api/vremote/).
+> Cài đặt bằng CI/CD: xem [`../deploy/DEPLOY.md`](../deploy/DEPLOY.md). Hợp đồng API máy-đọc: [`../api/vremote/README.md`](../api/vremote/README.md).
 
  > `implementation/P1-STATUS.md`, `implementation/P1-implementation-status.md` và `implementation/P1-next-code.md` là tài liệu lịch sử/snapshot; không dùng thay `STATUS.md`.
 >
