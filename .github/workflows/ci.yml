@@ -3,19 +3,21 @@ name: VRemote CI
 # CI runs on the organization's self-hosted runner, following the vborder-web model.
 # The server runner is expected to provide PHP 8.3 + MongoDB extension + Composer.
 on:
-  push:
-    branches: [main, 'feat/**']
   pull_request:
-    branches: [main]
+    branches: [develop, main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
 
 jobs:
   contract:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest   # [v0.1.1] repo public -> GitHub-hosted (workflow dang tat tay)
     steps:
       - uses: actions/checkout@v4
       - run: test -s api/vremote/openapi.yaml && test -s api/vremote/asyncapi.yaml && test -s api/vremote/signing.md
 
   backend:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest   # [v0.1.1] repo public -> GitHub-hosted (workflow dang tat tay)
     defaults: { run: { working-directory: backend } }
     steps:
@@ -41,6 +43,7 @@ jobs:
       - run: php artisan test
 
   console:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest   # [v0.1.1] repo public -> GitHub-hosted (workflow dang tat tay)
     defaults: { run: { working-directory: console } }
     steps:
@@ -54,6 +57,7 @@ jobs:
       - run: npm run build
 
   signaling:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest   # [v0.1.1] repo public -> GitHub-hosted (workflow dang tat tay)
     defaults: { run: { working-directory: signaling } }
     steps:
@@ -68,6 +72,7 @@ jobs:
       - run: npm test
 
   android:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest   # [v0.1.1] repo public -> GitHub-hosted (workflow dang tat tay)
     defaults: { run: { working-directory: agent-android } }
     steps:
