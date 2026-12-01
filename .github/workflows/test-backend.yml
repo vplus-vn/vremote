@@ -19,11 +19,19 @@ concurrency:
 
 jobs:
   backend:
-    runs-on: [self-hosted, node]
+    # chuẩn CI/CD 2026-12-01 (R6): repo public ⇒ GitHub-hosted, không dùng runner self-hosted dùng chung
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     defaults: { run: { working-directory: backend } }
     steps:
       - uses: actions/checkout@v4
-      - name: Verify self-hosted PHP runtime
+      - name: Setup PHP 8.3 + mongodb + composer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mongodb
+          tools: composer:v2
+      - name: Verify PHP runtime
         run: |
           set -euo pipefail
           php -v
@@ -55,7 +63,9 @@ jobs:
           rm -f .env
 
   console:
-    runs-on: [self-hosted, node]
+    # chuẩn CI/CD 2026-12-01 (R6): repo public ⇒ GitHub-hosted, không dùng runner self-hosted dùng chung
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     defaults: { run: { working-directory: console } }
     steps:
       - uses: actions/checkout@v4
