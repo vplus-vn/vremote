@@ -12,7 +12,9 @@ on:
 
 jobs:
   build:
-    runs-on: [self-hosted, node]
+    # chuẩn CI/CD 2026-12-01 (R6): repo public ⇒ GitHub-hosted, không dùng runner self-hosted dùng chung
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: signaling

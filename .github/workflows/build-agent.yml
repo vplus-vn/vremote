@@ -13,7 +13,9 @@ on:
 
 jobs:
   build:
-    runs-on: [self-hosted, node]
+    # chuẩn CI/CD 2026-12-01 (R6): repo public ⇒ GitHub-hosted, không dùng runner self-hosted dùng chung
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v5
