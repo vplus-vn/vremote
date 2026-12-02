@@ -12,12 +12,15 @@ Tài liệu canonical của **VRemote** — hệ thống quản trị và điề
 | Kiến trúc domain | [`design/DSG-VREMOTE-001-remote-admin-architecture.md`](design/DSG-VREMOTE-001-remote-admin-architecture.md) |
 | Chuẩn hóa v0.2.0 | [`design/DSG-VREMOTE-002-platform-standardization.md`](design/DSG-VREMOTE-002-platform-standardization.md) |
 | Góp ý tích hợp platform | [`PLATFORM-INTEGRATION-FEEDBACK.md`](PLATFORM-INTEGRATION-FEEDBACK.md) — bài học + đề xuất gửi `vplus-platform/core-lib` |
-| Trạng thái (canonical) | [`implementation/STATUS.md`](implementation/STATUS.md) |
+| Trạng thái (canonical) | [`implementation/STATUS.md`](implementation/STATUS.md) — snapshot code/runtime evidence, cập nhật 2026-11-29 |
+| Inventory & path map | [`inventory/documentation-path-map-2026-11-29.md`](inventory/documentation-path-map-2026-11-29.md) — 23 tài liệu/artifact, lifecycle và canonical source |
 | Runbook (nội bộ) | [`implementation/RUNBOOK.md`](implementation/RUNBOOK.md) |
 
-> Cài đặt bằng CI/CD: xem [`../deploy/DEPLOY.md`](../deploy/DEPLOY.md). Hợp đồng API máy-đọc: [`../api/vremote/`](../api/vremote/).
+> Cài đặt bằng CI/CD: xem [`../deploy/DEPLOY.md`](../deploy/DEPLOY.md). Hợp đồng API máy-đọc: [`../api/vremote/README.md`](../api/vremote/README.md).
 
-> `implementation/P1-STATUS.md` và `implementation/P1-implementation-status.md` là snapshot lịch sử của P1, đã *superseded* bởi `STATUS.md`.
+ > `implementation/P1-STATUS.md`, `implementation/P1-implementation-status.md` và `implementation/P1-next-code.md` là tài liệu lịch sử/snapshot; không dùng thay `STATUS.md`.
+>
+> `inventory/documentation-path-map-2026-11-27.md` là inventory cũ (16 artifact, baseline 7c81edb); đã được thay bằng path map 2026-11-29.
 
 ## Nguồn chuyển
 
@@ -28,4 +31,4 @@ Các tài liệu VRemote được chuyển từ `sab-com-vn/edge-agent/docs` san
 
 ## Trạng thái
 
-Tài liệu REQ/DSG-001 là **DRAFT** kiến trúc domain đích. Baseline hiện tại là `vremote_v0.1.0`; giai đoạn đang triển khai là **Platform Standardization v0.2.0** theo `DSG-VREMOTE-002` (handoff `#7`). Trạng thái triển khai canonical: `implementation/STATUS.md`.
+REQ/DSG-001 vẫn là **DRAFT**; DSG-002 là target kiến trúc. `vremote_v0.1.0` là baseline lịch sử đóng băng, không phải mô tả đầy đủ trạng thái code hiện tại. Không coi v0.2.0 hoặc Production là hoàn tất nếu chưa có bằng chứng code/runtime/owner acceptance trong `implementation/STATUS.md`.

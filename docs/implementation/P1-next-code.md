@@ -1,14 +1,7 @@
-# P1 code completion plan
+# P1 code completion plan — historical snapshot
 
-The initial implementation is now platform-aligned and contract-locked. The remaining production code is intentionally sequenced as:
+> **SUPERSEDED for current implementation status.** This file records the initial P1 sequencing plan and is retained as project history. It is not a current backlog or evidence that the listed work remains absent. Use [`STATUS.md`](STATUS.md) for the current code-level implementation, branch baseline, CI/deployment evidence and outstanding acceptance gaps.
 
-1. Backend session/device domain + platform JWT/RBAC/tenant adapters.
-2. WebSocket signaling service with strict session-token scope and no media/input payloads.
-3. STUN/TURN service integration using short-lived credentials.
-4. Browser RTCPeerConnection viewer: offer/answer, ICE, track rendering and teardown.
-5. Android MediaProjection -> MediaCodec -> libwebrtc video track, with default OFF state.
-6. Device registration/provisioning and heartbeat/telemetry.
-7. Audit records for open/close/command/session outcomes.
-8. End-to-end P1 test harness: backend ↔ signaling ↔ agent ↔ browser WebRTC.
+The original sequence covered backend session/device domain and Platform adapter; signaling; STUN/TURN; browser WebRTC; Android MediaProjection/WebRTC; device provisioning; audit; and end-to-end validation. Much of this now exists in the repository at code level. That does not, by itself, prove live MongoDB integration, production tenant enforcement, revocation/replay persistence, fleet signing compatibility or current Production runtime.
 
-Each stage must pass automated tests before the next is merged. P2 input injection remains gated on the R1 Android PoC and must use AccessibilityService; it is not being simulated as a P1 shortcut.
+P2 input injection remains a separate security-gated capability requiring the Android R1 proof-of-concept and owner approval. P3 fleet and integration acceptance also remains separate.
