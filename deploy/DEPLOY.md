@@ -1,7 +1,6 @@
 # VRemote — Production deploy (vremote.vplus.vn)
 
-CI/CD: **manual** deploy from `main` via `.github/workflows/deploy-production.yml`
-(Actions → *Deploy Production* → Run workflow → branch `main` → confirm `deploy`).
+CI/CD supports **automatic deploy on push to `main` for non-documentation changes** and a manual `workflow_dispatch` path via `.github/workflows/deploy-production.yml`. The workflow ignores `.github/**`, `docs/**` and `**/*.md` for the push trigger; documentation-only commits do not deploy. Manual execution remains available from Actions → *Deploy Production* → branch `main` → confirm `deploy`.
 Atomic **releases / current / shared** layout over SSH (port `22022`).
 
 ## Serving model
@@ -95,7 +94,7 @@ App secrets (session/signaling/TURN secrets, DB password, VPlus keys) live **onl
 
 1. Merge to `main`.
 2. Actions → **Deploy Production** → *Run workflow* → branch `main` → `confirm = deploy`.
-3. The workflow builds backend/console/signaling **and the Android agent APK** (parallel `build-agent` job), uploads a new release, publishes the APK to `shared/downloads/vremote-agent.apk`, links shared state, runs `migrate --force`, flips `current`, restarts signaling, reloads php-fpm + nginx, and checks `GET /api/vremote/health` returns `200`. The agent build is tolerant: if it fails, the rest of the release still ships and the previous APK stays in place.
+3. The workflow builds backend/console/signaling and the Android agent APK, uploads a release, publishes the APK/manifest, links shared state, attempts `migrate --force`, flips `current`, reloads services and runs `GET /api/vremote/health`. The agent build is a required job in this workflow; the migration step is explicitly tolerant (`|| true`) and must be checked separately.
 
 Rollback: point `current` at the previous release and reload:
 ```bash
@@ -106,6 +105,6 @@ sudo systemctl restart vremote-signaling && sudo systemctl reload php8.3-fpm ngi
 ## Notes
 
 - `config:cache` is deliberately **not** enabled yet: request-path `env()` reads (VPlus keys, TURN secret) must move into config first — DSG-VREMOTE-002 §4. The deploy runs `optimize:clear`.
-- `php artisan migrate` is a no-op until the v0.2.0 MongoDB migrations land; the step is tolerant (`|| true`) meanwhile.
-- Android agent WSS: `wss://vremote.vplus.vn/agent`. The deploy workflow builds and publishes the APK to `shared/downloads/vremote-agent.apk` automatically; the console "Download Android Agent" link (`/downloads/vremote-agent.apk`) then works. The build is **debug-signed** (sideloadable for internal fleet use). To ship a Play/enterprise release-signed APK, add a keystore secret and a `signingConfigs { release }` block to `agent-android/app/build.gradle.kts`, and switch the `build-agent` job to `assembleRelease`.
+- `backend/database/migrations/2026_09_11_000001_vremote_mongo_indexes.php` exists and attempts MongoDB collection indexes. The workflow runs `php artisan migrate --force || true`, so a successful deployment job alone does not prove every index was created. Its TTL indexes require BSON UTCDateTime fields, while the current nonce/revocation repositories store epoch integers; TTL expiry is therefore not established by this migration.
+- Android agent WSS: `wss://vremote.vplus.vn/agent`. The deploy workflow builds and publishes the APK and manifest to `shared/downloads/`; the console download link then resolves. In `deploy-production.yml`, a non-empty `ANDROID_KEYSTORE_BASE64` selects `assembleRelease`; without it the workflow falls back to `assembleDebug`. The standalone `build-agent.yml` workflow builds a debug APK. Confirm which signing path was used from the specific run logs before claiming a release-signed artifact.
 - Signaling device auth (`signaling/.env.example` `VREMOTE_DEVICES_JSON`) is still the transitional map: a real enrolled device's `deviceToken` (issued at enrollment consume, stored in the Mongo `devices` collection) must be present there for the agent WebSocket to authenticate until the signaling service sources tokens from the shared registry. The demo device keeps working via the env map.

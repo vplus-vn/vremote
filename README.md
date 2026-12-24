@@ -12,7 +12,7 @@ VRemote is built on the shared **vplus-platform** baseline. P1 is Monitor-first:
 - **In progress:** Platform Standardization **v0.2.0** — see [`docs/design/DSG-VREMOTE-002-platform-standardization.md`](docs/design/DSG-VREMOTE-002-platform-standardization.md) and handoff `vplus-vn/vremote#7`.
 - **Canonical status:** [`docs/implementation/STATUS.md`](docs/implementation/STATUS.md).
 
-The "Production user flow" below is the **target** flow. In baseline v0.1.0 several steps are prototype-level (SSO not yet wired into the Console, JSON persistence, no tenant isolation); v0.2.0 replaces these with a Platform adapter (`VREMOTE_PLATFORM_URL`), DB-backed repositories, and full authorization. See `STATUS.md` for exactly what exists today.
+The "Production user flow" below is the **target** flow, not a claim that every step is currently deployed. The frozen v0.1.0 baseline had prototype-level SSO, JSON persistence and no tenant isolation. Current main includes partial v0.1.2/platform-standardization work: Mongo-backed device, enrollment, access-grant and transfer repositories plus Platform auth adapters exist, but session/command/audit stores remain file-backed, tenant enforcement is off by default, and the approved production auth mode, live Mongo integration and current runtime are not yet evidenced. See `docs/implementation/STATUS.md` for the exact code, CI and runtime evidence.
 
 ## Contract-first
 
@@ -37,7 +37,7 @@ Target public URL: `https://vremote.vplus.vn`.
 7. Backend authorizes the session, creates a scoped TTL token, signs `session.enable`, and sends it to signaling.
 8. Android verifies the signature and starts screen capture.
 9. Browser and Android establish WebRTC; video does not pass through the backend.
-10. TTL expiry stops capture. (Baseline v0.1.0: closing the session in the Console removes the server record but does **not yet** push `session.disable` to the agent — explicit stop-on-close and session-token revocation are a v0.2.0 item, see `docs/design/DSG-VREMOTE-002-platform-standardization.md` §6.)
+10. TTL expiry stops capture. Current main also sends a best-effort `session.disable` when the Console explicitly closes a session. This does not prove token revocation: `SessionTokenService.verify` currently validates HMAC/expiry but does not consult the revocation repository; see `docs/implementation/STATUS.md`.
 
 The Console download URL is controlled by `VITE_AGENT_DOWNLOAD_URL` and defaults to `/downloads/vremote-agent.apk`. The signed APK is deployed outside the Git source tree (see `deploy/PRODUCTION.md`).
 

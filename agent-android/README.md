@@ -51,12 +51,11 @@ CI currently builds a **debug-signed** APK with an **ephemeral debug key generat
 every build is signed by a different certificate. With debug builds the update button will download
 the APK but the system installer will **reject** it with a signature mismatch.
 
-For self-update to work in the field the agent must be built and shipped from a **stable release
-keystore**:
+For self-update to work in the field, consecutive APKs must use the same signing certificate:
 
-1. Provision a persistent release keystore (kept as a CI secret — **never commit it**).
-2. Add a `signingConfigs { release { ... } }` block to `app/build.gradle.kts` wired to that secret.
-3. Switch the `build-agent` job(s) to `gradle :app:assembleRelease` and publish the release APK.
+1. Confirm a persistent release keystore is configured as a CI secret — **never commit it**.
+2. Confirm the production workflow actually selected `assembleRelease` for the published artifact.
+3. Verify the installed fleet APK and new APK have matching signing certificates before relying on in-app update.
 
 Until that is done, treat the update button as functional-but-blocked-at-install. Do not commit any
 keystore or signing secret to the repo.
