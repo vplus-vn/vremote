@@ -71,7 +71,7 @@ App secrets (session/signaling/TURN secrets, DB password, VPlus keys) live **onl
 
 ## Server prerequisites (one-time)
 
-1. Packages: `nginx`, `php8.3-fpm` + `php8.3-mongodb`, Node.js (for signaling), MongoDB (or reachable), `coturn`, `rsync`.
+1. Packages: `nginx`, `php8.3-fpm` + `php8.3-mongodb`, Node.js ≥ 20.19 / ≥ 22.12 (signaling + console build, vite 8; Node 24 recommended, as in CI — `npm test` with vitest 5 needs Node ^22.12 / ^24 / ≥ 26), MongoDB (or reachable), `coturn`, `rsync`.
 2. Deploy user `vdeploy`. The signaling service runs as **`www-data`** (already present, unprivileged) — no dedicated user needed.
 3. Directory + ownership:
    ```bash

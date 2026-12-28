@@ -49,7 +49,8 @@ Bố cục thư mục trên server (release/current/shared, phát hành nguyên 
 sudo apt-get update
 sudo apt-get install -y nginx php8.3-fpm php8.3-mongodb php8.3-mbstring php8.3-xml \
   php8.3-curl php8.3-bcmath php8.3-zip unzip git rsync certbot python3-certbot-nginx
-# Node.js (cho signaling) — dùng bản LTS 20+ theo chuẩn fleet
+# Node.js (signaling + build console): >= 20.19 hoặc >= 22.12 (vite 8); khuyến nghị Node 24 như CI / docker-compose.
+#   Chạy test (vitest 5, chỉ dev): Node ^22.12 / ^24 / >= 26.
 # MongoDB: cài tại chỗ hoặc trỏ tới instance dùng chung
 composer --version   # cần Composer 2.x
 php -v                # xác nhận PHP 8.3.x
